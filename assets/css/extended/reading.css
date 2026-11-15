@@ -158,8 +158,6 @@
 /* ========================================
    字体美化 - 全局排版优化
    ======================================== */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap');
-
 :root {
     --font-body: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-heading: 'Noto Serif SC', 'Noto Sans SC', Georgia, 'Times New Roman', serif;
