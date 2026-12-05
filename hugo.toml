@@ -1,6 +1,6 @@
 baseURL = "/"
 locale = "zh-cn"
-title = "RealMDFK45"
+title = "Shiwu Liang"
 theme = "PaperMod"
 paginate = 10
 enableEmoji = true
@@ -11,67 +11,83 @@ cleanDestinationDir = true
 
 [menu]
   [[menu.main]]
-    identifier = "travel"
-    name = "游记"
-    url = "/游记/"
+    identifier = "security"
+    name = "网络安全"
+    weight = 10
+
+  [[menu.main]]
+    parent = "security"
+    name = "Web"
+    url = "/Web安全/"
+    weight = 1
+
+  [[menu.main]]
+    parent = "security"
+    name = "攻防技术"
+    url = "/攻防技术/"
+    weight = 2
+
+  [[menu.main]]
+    parent = "security"
+    name = "安全运营"
+    url = "/安全运营/"
     weight = 3
 
   [[menu.main]]
-    identifier = "readingnotes"
-    name = "读书笔记"
-    url = "/读书笔记/"
-    weight = 5
-
-  [[menu.main]]
-    identifier = "websec"
-    name = "Web安全"
-    url = "/Web安全/"
-    weight = 6
-
-  [[menu.main]]
-    identifier = "offensedefense"
-    name = "攻防技术"
-    url = "/攻防技术/"
-    weight = 7
-
-  [[menu.main]]
-    identifier = "secops"
-    name = "安全运维"
-    url = "/安全运维/"
-    weight = 8
-
-  [[menu.main]]
-    identifier = "incidentresponse"
+    parent = "security"
     name = "应急响应"
     url = "/应急响应/"
-    weight = 9
+    weight = 4
+
+  [[menu.main]]
+    parent = "security"
+    name = "合规"
+    url = "/合规/"
+    weight = 5
 
   [[menu.main]]
     identifier = "it"
     name = "IT"
     url = "/IT/"
-    weight = 10
+    weight = 20
+
+  [[menu.main]]
+    identifier = "reading"
+    name = "阅读"
+    weight = 30
+
+  [[menu.main]]
+    parent = "reading"
+    name = "阅读档案"
+    url = "/reading/"
+    weight = 1
+
+  [[menu.main]]
+    parent = "reading"
+    name = "读书笔记"
+    url = "/读书笔记/"
+    weight = 2
+
+  [[menu.main]]
+    identifier = "life"
+    name = "生活"
+    url = "/生活/"
+    weight = 40
 
   [[menu.main]]
     identifier = "categories"
     name = "分类"
     url = "/categories/"
-    weight = 20
-
-  [[menu.main]]
-    identifier = "reading"
-    name = "阅读档案"
-    url = "/reading/"
-    weight = 25
+    weight = 50
 
   [[menu.main]]
     identifier = "about"
     name = "关于"
     url = "/about/"
-    weight = 30
+    weight = 60
 
 [params]
-  mainSections = ["posts", "读书笔记", "游记", "IT", "Web安全", "攻防技术", "安全运维", "应急响应"]
+  mainSections = ["posts", "读书笔记", "生活", "IT", "Web安全", "攻防技术", "安全运营", "应急响应", "合规"]
   description = "个人博客"
   defaultTheme = "auto"
   disableThemeToggle = false
@@ -88,8 +104,8 @@ cleanDestinationDir = true
   ShowToc = true
 
   [params.label]
-    text = "RealMDFK45"
+    text = "Shiwu Liang"
 
   [params.homeInfoParams]
-    Title = "Welcome to RealMDFK45's Blog"
-    Content = "分享即收获 | 利人即利己 | 失败也是成长"
+    Title = "嗨，欢迎来到我的博客 👋"
+    Content = "<span class=\"motto-prefix\">我的人生格言是</span> <span class=\"aurora-text\">分享即收获</span> <span class=\"motto-sep\">|</span> <span class=\"aurora-text\">利人即利己</span> <span class=\"motto-sep\">|</span> <span class=\"aurora-text\">失败也是成长</span>"

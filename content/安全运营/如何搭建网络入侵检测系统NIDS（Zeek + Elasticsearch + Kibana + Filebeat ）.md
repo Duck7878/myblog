@@ -4,9 +4,11 @@ date: 2026-10-29
 description: ""
 hiddenInHomeList: false
 categories:
-  - 安全运维
+  - 安全运营
 tags:
-  - 安全运维
+  - 安全运营
+aliases:
+  - /安全运维/如何搭建网络入侵检测系统NIDS（Zeek + Elasticsearch + Kibana + Filebeat ）/
 ---
 
 # 如何搭建网络入侵检测系统NIDS（Zeek + Elasticsearch + Kibana + Filebeat ）

@@ -4,8 +4,8 @@
         <h1>{{ .Title | markdownify }}</h1>
     </header>
     <div class="entry-content md-content">
-        {{ $opts := dict "display" "block" }}
-        {{ .Content | $.Page.RenderString $opts }}
+        {{- /* 直接用 safeHTML 输出，支持自定义 HTML（如 .aurora-text 渐变文字） */ -}}
+        {{ .Content | safeHTML }}
     </div>
     <footer class="entry-footer">
         {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}

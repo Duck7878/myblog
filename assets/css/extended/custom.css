@@ -1,0 +1,57 @@
+/* ========================================
+   极光青蓝渐变文字
+   ======================================== */
+
+/* 首页 hero 区块排版优化：
+   增加标题与副标题之间的呼吸感，让层次更清晰 */
+.home-info .entry-header {
+    margin-bottom: 0.75rem;
+}
+
+.home-info .entry-content {
+    margin-top: 0.75rem;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+}
+
+/* 格言前缀：普通灰色 */
+.motto-prefix {
+    color: #666;
+    font-weight: 400;
+    margin-right: 0.5rem;
+}
+
+/* 格言分隔竖线：普通灰色 */
+.motto-sep {
+    color: #666;
+    font-weight: 400;
+    padding: 0 0.35rem;
+}
+
+/* 暗黑模式下前缀和竖线用更亮的灰色，保证可读性 */
+[data-theme="dark"] .motto-prefix,
+[data-theme="dark"] .motto-sep {
+    color: #9CA3AF;
+}
+
+.aurora-text {
+    /* 青 → 蓝 渐变 */
+    background-image: linear-gradient(90deg, #06B6D4, #3B82F6);
+    /* 背景裁剪到文字本身 */
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* 文字颜色透明，露出渐变背景 */
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    /* 加粗提升清晰度 */
+    font-weight: 700;
+}
+
+/* 暗黑模式兼容：
+   浅色主题下 #06B6D4→#3B82F6 已足够清晰；
+   暗黑模式下改用更亮的青色和蓝色，避免在深色背景上偏暗 */
+[data-theme="dark"] .aurora-text {
+    background-image: linear-gradient(90deg, #22D3EE, #60A5FA);
+}
+

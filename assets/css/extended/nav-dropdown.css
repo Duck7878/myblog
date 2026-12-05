@@ -1,0 +1,105 @@
+/* ========================================
+   导航栏下拉菜单（hover 展开）
+   ======================================== */
+
+/* 关键：PaperMod 默认 .menu 有 overflow-x:auto，
+   会裁剪掉绝对定位的下拉菜单。这里改为 visible，
+   让下拉子菜单能正常显示在导航栏下方。
+   由于导航项数量可控（--nav-width 1024px 足够容纳），
+   不会因此出现横向溢出问题。 */
+.menu {
+    overflow: visible;
+    overflow-x: visible;
+}
+
+/* 菜单项容器：允许下拉子菜单绝对定位 */
+.menu .menu-item.has-dropdown {
+    position: relative;
+}
+
+/* 下拉触发的链接：与箭头垂直居中对齐 */
+.menu .has-dropdown > .dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    column-gap: 0.35rem;
+}
+
+/* 下拉箭头：默认向下，展开时旋转 180° */
+.menu .dropdown-arrow {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.menu .has-dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* 下拉子菜单 */
+.menu .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    margin: 0;
+    padding: 0.4rem 0;
+    list-style: none;
+    background: var(--theme);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    z-index: 100;
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .menu .dropdown-menu {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* 展开状态：hover 父级时显示 */
+.menu .has-dropdown:hover .dropdown-menu,
+.menu .has-dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* 下拉子项链接 */
+.menu .dropdown-menu li {
+    display: block;
+}
+
+.menu .dropdown-menu a {
+    display: block;
+    padding: 0.45rem 1.1rem;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--primary);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.menu .dropdown-menu a:hover {
+    background: var(--tertiary);
+    color: var(--primary);
+}
+
+/* 下拉子项高亮当前页：加粗 + 主题色 + 背景，一眼可辨 */
+.menu .dropdown-menu .active {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--primary);
+}
+
+/* 当前项所在链接整行高亮背景 */
+.menu .dropdown-menu a:has(.active) {
+    background: var(--tertiary);
+}
+
+/* 下拉子项里不再需要下划线式 active（改用背景高亮） */
+.menu .dropdown-menu a:hover .active,
+.menu .dropdown-menu .active {
+    text-decoration: none;
+}
