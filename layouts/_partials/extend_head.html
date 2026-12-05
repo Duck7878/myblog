@@ -2,3 +2,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap"></noscript>
+
+{{- /*
+  主样式表自愈：GitHub Pages 每次部署会整体替换产物，
+  旧的 /assets/css/stylesheet.<旧哈希>.css 会被删除。
+  若浏览器 / 边缘缓存（max-age=600）里还留着旧 HTML，
+  它引用的旧哈希会 404（且返回 text/html），浏览器会直接丢弃该样式表，
+  表现为整站完全没有样式。这里检测一次：样式没生效就强制刷新一次，
+  拿到新 HTML 和新的哈希文件名即可恢复。用 sessionStorage 防止循环刷新。
+*/}}
+<script>
+  (function () {
+    function healed() {
+      var gap = getComputedStyle(document.documentElement).getPropertyValue('--gap');
+      return gap && gap.trim() !== '';
+    }
+    function check() {
+      if (healed()) return;
+      try {
+        if (sessionStorage.getItem('css-selfheal') === '1') return;
+        sessionStorage.setItem('css-selfheal', '1');
+      } catch (e) {
+        return; // 隐私模式禁用 sessionStorage 时不做任何事
+      }
+      location.reload();
+    }
+    document.addEventListener('DOMContentLoaded', check);
+    window.addEventListener('load', check);
+  })();
+</script>
