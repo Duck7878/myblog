@@ -1,5 +1,5 @@
 ---
-title: "我的教育观"
+title: "《我的教育观》"
 date: 2026-10-27
 description: ""
 hiddenInHomeList: false

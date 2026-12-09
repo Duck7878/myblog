@@ -1,5 +1,5 @@
 ---
-title: "把时间当作朋友 (修订版)"
+title: "《把时间当作朋友 (修订版)》"
 date: 2026-10-27
 description: ""
 hiddenInHomeList: false
